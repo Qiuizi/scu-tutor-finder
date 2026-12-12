@@ -1,10 +1,17 @@
 import { getData, getResearchTags } from '@/lib/data';
 import TeacherExplorer from '@/components/teacher-explorer';
-import AgentPanel from '@/components/agent-panel';
 import NoticeList from '@/components/notice-list';
 
 export default function Home() {
   const { teachers, notices, meta } = getData();
+  const shortlist = (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/shortlist.html';
+  // The release tree has no roster. Do not fetch a remote directory or show an empty search.
+  if (!teachers.length) return (
+    <main className="min-h-dvh">
+      <a className="sr-only focus:not-sr-only" href={shortlist}>单独打开离线工作台</a>
+      <iframe title="导师候选工作台" className="block h-dvh w-full border-0" src={shortlist} />
+    </main>
+  );
   const tags = getResearchTags(teachers, 22);
 
   return (
@@ -14,6 +21,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 pb-6 pt-9">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h1 className="text-[24px] font-semibold tracking-tight text-ink">川大导师速查</h1>
+              <a className="text-sm text-accent" href={shortlist}>打开离线候选对比</a>
               <span className="text-[13px] text-muted">计算机学院（软件学院）· 研究方向与成果检索</span>
             </div>
 
@@ -52,8 +60,6 @@ export default function Home() {
           </p>
         </div>
       </footer>
-
-      <AgentPanel />
     </div>
   );
 }

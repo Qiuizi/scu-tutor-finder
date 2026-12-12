@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "川大导师速查 | 计算机学院（软件学院）",
+  title: "川大导师速查 | 离线候选工作台",
   description:
-    "四川大学计算机学院（软件学院）导师信息检索：研究方向、职称、联系方式、个人主页，数据来自学院官网与研究生导师名录。",
+    "在本机筛选研究方向，跨学院比较候选，导出 Markdown 核对表。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

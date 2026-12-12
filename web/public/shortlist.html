@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-A3cKCTmYl9Widr1A4G7FVgnx1TCyPc7rTVzX7mBAp+A='; script-src 'sha256-eKs+ApDvJfE5YCi761LYRnNj2BwNZpUPUCO/WvkIHZA='">
+<meta name="referrer" content="no-referrer">
+<title>川大导师速查 · 候选工作台</title>
+<style>:root{font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#19213b;background:#f6f7fb;--ink:#19213b;--muted:#606a80;--border:#dce0eb;--accent:#4d46c9;--soft:#eeefff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;min-width:0;color:inherit}
+button,select{cursor:pointer;border:1px solid var(--border);background:white;padding:.55rem .9rem;border-radius:10px;font-size:.91rem;font-weight:500;transition:background-color .15s,color .15s}
+button:hover:not(:disabled),select:hover{background:var(--soft);border-color:#b7bbec}
+button:disabled{cursor:not-allowed;color:#777f92;background:#f0f2f7;border-color:#e9ecf2}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #918dee;outline-offset:2px}
+button.primary:not(:disabled){background:var(--accent);border-color:var(--accent);color:white}
+button.primary:not(:disabled):hover{background:#3931ab}
+button.text{border:0;color:var(--accent);background:none;padding:.4rem}
+button.text:disabled{color:var(--muted)}
+small,.caption,.privacy,.note p,footer{font-size:.86rem;color:var(--muted)}
+h1{font-size:clamp(1.65rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.3}
+h2{font-size:1.1rem}
+h3{font-size:1rem}
+strong,h1,h2,h3{font-weight:650}
+.shell{max-width:1190px;margin:auto;padding:0 32px}
+header,.brand,.intro,.row,.actions,.title,.caption,.buttons,.search,.record,.person,.picked,footer{display:flex;align-items:center;gap:12px}
+header{padding:1.25rem 0;border-bottom:1px solid var(--border)}
+header button{margin-left:auto}
+.brand{font-size:1.16rem;letter-spacing:-.02em;gap:10px}
+.brand svg{color:var(--accent)}
+.privacy{border-left:1px solid var(--border);padding-left:14px}
+.intro,.caption,.title,footer{justify-content:space-between}
+.intro{padding:2rem 0 1.5rem;flex-wrap:wrap}
+#summary{color:var(--muted);font-size:.94rem;margin-top:.45rem}
+#summary b{color:#87551d;background:#fff0da;border-radius:6px;padding:3px 7px;margin-right:8px;font-weight:600}
+#warning{background:#ffeddf;color:#8c421f;padding:.7rem 1rem;border-radius:10px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px}
+.filters,.tray,.record,.empty{background:white;border:1px solid #e2e5ee;border-radius:17px;padding:1.23rem;box-shadow:0 2px 5px #16235304}
+.search{padding:0 1rem;color:var(--muted);background:#f5f6fb;border-radius:11px;border:1px solid transparent}
+.search:focus-within{background:white;border-color:var(--accent);box-shadow:0 0 0 3px #eeedff}
+.search input{font-size:1rem;flex:1;outline:none;border:none;background:transparent;color:var(--ink);padding:.75rem 0}
+.search input::placeholder{color:#727b91}
+kbd{font:13px monospace;background:white;border:1px solid var(--border);padding:1px 6px;border-radius:5px}
+.row{flex-wrap:wrap;gap:.7rem;margin-top:.95rem}
+select{max-width:43%;padding:.5rem .7rem}
+.row button{margin-left:auto}
+label{display:flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.caption{margin:1.15rem .25rem .72rem;gap:7px;flex-wrap:wrap}
+.caption strong{color:var(--ink);font-size:.96rem}
+#results{display:grid;gap:12px}
+.record{align-items:flex-start;justify-content:space-between;min-width:0;gap:1rem}
+.record>div,.picked>div{min-width:0;overflow-wrap:anywhere}
+.record>button,.picked>button{flex:none}
+.record.selected{border-color:#a5a3ee;background:#fdfdff}
+.person{flex-wrap:wrap;gap:5px 10px}
+.person h3{font-size:1.06rem}
+.person span,.meta{font-size:.86rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.65rem 0}
+.tags span{padding:.15rem .55rem;border-radius:7px;font-size:.87rem;background:#f0f2fb;color:#424b79;overflow-wrap:anywhere}
+.tags span.hit{background:#e4e1fc;color:#3931ab}
+.meta{font-size:.83rem}
+.caution{color:#8f5116}
+.record>button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:transparent}
+.empty{text-align:center;padding:2.5rem .7rem}
+.empty p{margin:.45rem 0 1rem;color:var(--muted)}
+#more{margin:1rem auto;width:100%}
+aside{min-width:0;align-self:start;position:sticky;top:1.25rem}
+#amount{font-size:.88rem;font-weight:500;color:var(--muted);margin-left:4px}
+#picks{display:grid;gap:.45rem;margin:1rem 0}
+#picks>p{background:#f7f8fc;border-radius:12px;color:var(--muted);padding:1.1rem;font-size:.92rem}
+.picked{gap:8px;justify-content:space-between;background:#f6f7fc;border-radius:11px;padding:.6rem .72rem}
+.picked strong{font-size:.94rem}
+.picked small{display:block}
+.picked button{font-size:.84rem;color:var(--muted)}
+.buttons{gap:8px}
+.buttons button{flex:1;padding:.65rem .25rem}
+.tray>small{display:block;margin-top:.8rem;font-size:.8rem}
+.note{margin:1.3rem .8rem}
+.note h3{font-size:.9rem}
+.note p{margin-top:.42rem}
+footer{border-top:1px solid var(--border);padding:1.5rem 0;margin-top:2.5rem}
+dialog{border:none;padding:1.6rem;max-width:95vw;width:920px;border-radius:20px;color:inherit;max-height:90dvh;box-shadow:0 16px 55px #161c3c30}
+dialog::backdrop{background:#10193666}
+dialog .title{margin-bottom:1rem}
+#body p{margin:.8rem 0;overflow-wrap:anywhere}
+#body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f7fc;padding:1rem;border-radius:.65rem}
+#dialogActions{justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+#dialogActions:empty,#toast:empty{display:none}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.comparison article{background:#f6f7fc;border-radius:12px;overflow-wrap:anywhere;padding:.85rem}
+.comparison h3{color:var(--accent)}
+.comparison dt{font-size:.84rem;color:var(--muted);margin-top:.55rem}
+.comparison dd{margin:0;font-size:.93rem}
+.comparison dl{margin:0}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);padding:.6rem 1.2rem;background:var(--ink);color:white;border-radius:10px}
+@media(max-width:940px){
+.layout{grid-template-columns:minmax(0,1fr) 260px;gap:14px}
+.shell{padding:0 20px}
+.filters,.record,.tray{padding:1rem}
+}
+@media(max-width:780px){
+.layout{display:flex;flex-direction:column}
+.layout>section,aside{width:100%}
+aside{position:static;order:-1}
+.tray{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:.85rem}
+.tray .title{flex:1}
+.tray>small,.note,#picks>p{display:none}
+#picks{order:3;display:flex;gap:6px;flex-wrap:wrap;width:100%;margin:0}
+#picks:has(>p){display:none}
+.picked{padding:.2rem .55rem;max-width:100%}
+.picked small{display:none}
+.picked button{min-height:34px}
+.buttons{flex:1 0 205px}
+.buttons button{padding:.52rem .2rem}
+.intro{padding:1.35rem 0}
+#toast{font-size:.88rem;width:max-content;max-width:94%;bottom:1rem}
+}
+@media(max-width:540px){
+.shell{padding:0 13px}
+.privacy,kbd{display:none}
+header{padding:.8rem 0}
+.brand{font-size:1.04rem}
+.brand svg{width:30px;height:30px}
+.intro,.actions{gap:.55rem}
+.actions{width:100%;flex-wrap:wrap}
+.actions button{flex:auto}
+.record{gap:.55rem;flex-wrap:wrap}
+.record>div{flex:1 1 155px}
+button,select{padding:.5rem .65rem}
+select{flex:1;max-width:calc(50% - .4rem)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row select{max-width:100%}
+.search{gap:7px;padding:0 .65rem}
+.search input{font-size:16px}
+.search input::placeholder{font-size:.85rem}
+dialog{padding:1.1rem}
+.comparison{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.jump{position:fixed;bottom:1rem;right:1rem;box-shadow:0 3px 15px #1912562b}
+@media(max-width:780px){#toast{bottom:4.4rem}}
+@media(max-width:780px){.tray .title{min-width:176px}}
+@media(max-width:540px){.tray .title,.tray .buttons{flex:1 0 100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="currentColor"/>
+        <path d="M9 13l11-5 11 5-11 5-11-5ZM9 19l11 5 11-5M9 25l11 5 11-5" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <strong>川大导师速查</strong>
+    </div>
+    <span class="privacy">离线工作台</span>
+    <button id="help">导入说明</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>按研究方向找导师</h1>
+        <p id="summary"></p>
+      </div>
+      <div class="actions">
+        <button id="sample" hidden>清除数据，回到样例</button>
+        <button class="primary" id="choose">导入本地 JSON</button>
+        <input type="file" id="files" accept=".json,application/json" multiple hidden aria-label="选择导师文件">
+      </div>
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <div class="layout">
+      <section aria-label="检索导师">
+        <div class="filters">
+          <div class="search">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke-width="2"/><path d="m15 15 6 6" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="query" placeholder="搜索方向、姓名或职称，空格组合" maxlength="120" autocomplete="off" spellcheck="false" aria-label="搜索方向、姓名或职称">
+            <kbd>/</kbd>
+          </div>
+          <div class="row">
+            <select id="college" aria-label="学院"></select>
+            <select id="field" aria-label="原表标注或核对提示">
+              <option value="">全部标注</option>
+              <option value="硕导">原表标注硕导</option><option value="博导">原表标注博导</option>
+              <option value="review">有核对提示</option><option value="missing">方向待补</option>
+            </select>
+            <label><input type="checkbox" id="research">仅看有方向</label>
+            <button id="reset" class="text">重置筛选</button>
+          </div>
+        </div>
+        <div class="caption">
+          <strong id="count" role="status"></strong>
+          <span>按文件顺序 · 不作排名</span>
+        </div>
+        <div id="results"></div>
+        <button id="more" hidden>显示更多</button>
+      </section>
+      <aside>
+        <div class="tray">
+          <div class="title"><h2>候选清单 <span id="amount"></span></h2><button id="clear" class="text">清空</button></div>
+          <div id="picks"></div>
+          <div class="buttons">
+            <button id="compare" class="primary" disabled>并排对比</button>
+            <button id="export" disabled>导出核对表</button>
+          </div>
+          <small>最多 4 条。导出用代号，保留研究方向。</small>
+        </div>
+        <section class="note">
+          <h3>如何看这些标注？</h3>
+          <p>职称不等于导师资格。名录和同名记录只作线索，招生以当年学院原文为准。</p>
+          <p>只在当前页面处理，刷新前请导出。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>SCU Tutor Finder · v1.1.0 <span>非校方网站</span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="title"><h2 id="heading"></h2><button id="close" autofocus>关闭</button></div>
+  <div id="body"></div>
+  <div class="actions" id="dialogActions"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>请使用启用了 JavaScript 的浏览器打开。</noscript>
+<script>'use strict';
+// A narrow, local projection of Tutor v1 records and the campus college shards.
+// Do not spread source objects: they may also hold contact details and biographies.
+const LIMITS = { files: 64, bytes: 24 * 1024 * 1024, rows: 12000, selection: 4 };
+const sources = new Map([
+  ['homepage', '教师主页'], ['portal-roster', '教师门户名册'],
+  ['college-site', '学院页面'], ['yz-catalog', '研招目录 · 姓名线索'],
+  ['pdf-only', '历史名录'], ['pdf', '历史名录']
+]);
+
+function validateFiles(files) {
+  if (!files.length || files.length > LIMITS.files) throw Error('请一次选择 1–64 个 JSON 文件。');
+  if (files.some(file => !/\.json$/i.test(file.name))) throw Error('只支持 JSON 文件。');
+  if (files.reduce((n, file) => n + file.size, 0) > LIMITS.bytes) throw Error('文件合计超过 24 MiB，请分批缩小范围。');
+}
+
+function clean(value, limit = 120) {
+  if (typeof value !== 'string') return '';
+  return value.slice(0, 1024).normalize('NFKC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, limit);
+}
+const fold = value => value.normalize('NFKC').toLowerCase().trim();
+const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+function project(t, college, index, location) {
+  if (!object(t) || !clean(t.name) || !['research', 'college', 'source', 'supervisor', 'supervision', 'rank', 'title'].some(k => Object.hasOwn(t, k)))
+    throw Error(location + '缺少姓名或导师字段。');
+  if (t.research != null && (!Array.isArray(t.research) || t.research.some(x => typeof x !== 'string')))
+    throw Error(location + 'research 应是字符串数组。');
+  if ((t.research?.length || 0) > 256) throw Error(location + '方向标签超过 256 项。');
+  const directions = [...new Set((t.research || []).map(r => clean(r, 180)).filter(Boolean))];
+  const status = object(t.supervisor) ? t.supervisor : (object(t.supervision) ? t.supervision : {});
+  const historic = ['pdf-only', 'pdf'].includes(t.source) || t.researchSource === 'pdf' ||
+    status.masterSource === 'pdf-detail' || status.doctoralSource === 'pdf-detail';
+  const cautions = [];
+  if (t.source === 'yz-catalog' || status.confirmed === false || t.confidence === 'low' ||
+      t.pdfLink?.confirmed === false && t.pdfLink?.linked === true) cautions.push('身份关联待核实');
+  if (t.nameCollision && !t.nameCollisionResolved) cautions.push('存在同名线索');
+  if (t.stale || t.parseOk === false) cautions.push('资料可能过期');
+  if (historic) cautions.push('含历史资料');
+  if (!sources.has(t.source)) cautions.push('未标明来源');
+  if (!directions.length) cautions.push('方向待补');
+  const levels = [status.master === true && '硕导', status.doctoral === true && '博导'].filter(Boolean);
+  const row = {
+    id: index, name: clean(t.name), college: college || clean(t.college) || '学院未标明',
+    title: clean(t.title) || clean(t.rank) || '职称未标明',
+    directions, source: sources.get(t.source) || '来源待查', cautions,
+    levels, review: false
+  };
+  row.search = fold([row.name, row.college, row.title, ...directions].join(' '));
+  return row;
+}
+
+function dataset(docs) {
+  if (!docs.length || docs.length > LIMITS.files) throw Error('请选择 1–64 份数据。');
+  const rows = [];
+  const names = new Map();
+  for (const [d, doc] of docs.entries()) {
+    const records = Array.isArray(doc) ? doc : doc?.teachers;
+    if (!Array.isArray(records)) throw Error('第 ' + (d + 1) + ' 份不是导师列表。请选 teachers.json 或学院分片，不要选 index.json。');
+    if (rows.length + records.length > LIMITS.rows) throw Error('合计超过 12,000 条，请减少学院数量。');
+    const college = clean(doc.collegeName);
+    for (const [i, record] of records.entries()) {
+      const row = project(record, college, rows.length, '第 ' + (d + 1) + ' 份第 ' + (i + 1) + ' 条：');
+      rows.push(row);
+      names.set(row.name, (names.get(row.name) || 0) + 1);
+    }
+  }
+  if (!rows.length) throw Error('所选文件没有导师记录。');
+  for (const row of rows) {
+    row.duplicate = names.get(row.name) > 1;
+    if (row.duplicate && !row.cautions.includes('存在同名线索')) row.cautions.push('同名或重复记录');
+    row.review = row.cautions.length > 0;
+    row.qual = row.levels.length ? row.levels.join('、') + (row.review ? ' · 待核实' : ' · 原表标注') : '未见明确标注';
+  }
+  return rows;
+}
+
+// New imports are atomic: one malformed file must never replace a good list.
+async function readFiles(files) {
+  validateFiles(files);
+  const docs = [];
+  for (const [n, file] of files.entries()) {
+    try { docs.push(JSON.parse((await file.text()).replace(/^\ufeff/, ''))); }
+    catch { throw Error('第 ' + (n + 1) + ' 份无法读取，请检查 UTF-8 JSON 格式。'); }
+  }
+  return dataset(docs.flatMap(doc => Array.isArray(doc) && doc.length && doc.every(entry => Array.isArray(entry?.teachers)) ? doc : [doc]));
+}
+
+function filterRows(rows, { query = '', college = '', field = '', research = false } = {}) {
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  return rows.filter(row => (!college || row.college === college) &&
+    (!research || row.directions.length) && (!field ||
+      (field === 'review' ? row.review : field === 'missing' ? !row.directions.length :
+       row.levels.includes(field))) && terms.every(term => row.search.includes(term)));
+}
+
+function sharedDirections(rows) {
+  if (rows.length < 2) return [];
+  return rows[0].directions.filter(topic => rows.slice(1).every(row =>
+    row.directions.some(item => fold(topic) === fold(item))));
+}
+
+function checkNext(row) {
+  if (row.cautions.some(t => /身份|同名/.test(t))) return '先按院系、研究组或主页核对身份';
+  if (row.cautions.some(t => /过期|历史|来源/.test(t))) return '找最近的学院页面，核对年份与出处';
+  if (!row.directions.length) return '从个人主页补充研究方向';
+  if (!row.levels.length) return '核对导师资格与对应专业';
+  return '核对近期论文与当年招生目录';
+}
+
+// Markdown intentionally includes no raw identity, credentials, links, contacts,
+// identifiers or free-form names. Check the remaining research topics before sharing.
+function markdown(rows, sample) {
+  const safeTopic = topic => {
+    if (/[@:\/\\<>\[\]\x60]|www\.|(?:\d[\s()-]*){7}|邮箱|电话|微信/i.test(topic) ||
+        rows.some(r => topic.includes(r.name))) return '〔方向已隐藏〕';
+    return topic.replace(/([#*_|~!{}().+-])/g, '\\$1');
+  };
+  const topics = list => list.map(safeTopic).join('、');
+  const lines = ['# 导师候选核对表', '', sample ? '> 虚构样例，仅展示操作。' : '> 依据本次本地导入。仅代号，分享前请检查研究方向。',
+    '> 标注不代表招生名额，缺失不代表没有。代号按加入顺序排列。', ''];
+  if (rows.length > 1) lines.push('共同方向（标签相同）：' + (topics(sharedDirections(rows)) || '未找到相同标签'), '');
+  rows.forEach((row, i) => {
+    lines.push('## 候选 ' + (i + 1), '', '- 方向：' + (topics(row.directions) || '待补'),
+      '- 来源类型：' + row.source, '- 资格：' + row.qual, '- 核对提示：' + (row.cautions.join('、') || '仍需核对原文'),
+      '- [ ] ' + checkNext(row), '- [ ] 记录资料出处、日期与下一步', '');
+  });
+  return lines.join('\n');
+}
+
+const EXAMPLE = [{"collegeName":"示例 · 计算机学院","teachers":[{"name":"样本 A","title":"副教授","source":"homepage","research":["图神经网络","推荐系统","机器学习"],"supervision":{"master":true}},{"name":"样本 B","title":"教授","source":"college-site","research":["机器学习","自然语言处理","知识图谱"],"supervision":{"doctoral":true,"master":true}},{"name":"样本 C","title":"研究员","source":"portal-roster","research":["程序分析","软件工程"]}]},{"collegeName":"示例 · 智能学院","teachers":[{"name":"样本 D","title":"副研究员","source":"yz-catalog","research":["机器学习","医学影像"],"supervision":{"doctoral":true},"confidence":"low"},{"name":"样本 E","title":"讲师","source":"pdf-only","research":["边缘计算","传感网络"]},{"name":"样本 F","title":"教授","source":"college-site","research":[]}]}];
+// The builder inlines this file after model.mjs and the synthetic fixture.
+const $ = id => document.getElementById(id);
+const pageSize = 30;
+let rows = [], sample = true, visible = pageSize, request = 0, timer;
+const chosen = new Set();
+const picks = () => [...chosen].map(index => rows[index]);
+function node(tag, text, cls) {
+  const elem = document.createElement(tag);
+  if (text != null) elem.textContent = text;
+  if (cls) elem.className = cls;
+  return elem;
+}
+function button(text, callback, cls) {
+  const b = node('button', text, cls);
+  b.type = 'button';
+  b.addEventListener('click', callback);
+  return b;
+}
+function tell(text) {
+  clearTimeout(timer);
+  $('toast').textContent = text;
+  timer = setTimeout(() => { $('toast').textContent = ''; }, 2700);
+}
+function modal(title, content, actions = []) {
+  $('heading').textContent = title;
+  $('body').replaceChildren(...content);
+  $('dialogActions').replaceChildren(...actions);
+  $('dialog').showModal();
+}
+function confirmChange(text, next, label) {
+  const epoch = request;
+  modal('替换当前列表？', [node('p', text)], [
+    button('取消', () => $('dialog').close()),
+    button(label, () => { $('dialog').close(); if (epoch === request) next(); }, 'primary')
+  ]);
+}
+function install(data, isSample) {
+  rows = data;
+  sample = isSample;
+  chosen.clear();
+  $('warning').hidden = true;
+  $('sample').hidden = sample;
+  const colleges = [...new Set(rows.map(row => row.college))];
+  $('college').replaceChildren(new Option('全部学院', ''), ...colleges.map(c => new Option(c, c)));
+  const counts = colleges.length + ' 个学院 · ' + rows.length + ' 条记录';
+  $('summary').replaceChildren(...(sample ? [node('b', '虚构样例'), '试搜「机器学习」，选两条并排对比。'] :
+    ['本地导入 · ' + counts + ' · 刷新后清空']));
+  reset();
+  tray();
+}
+function reset() {
+  $('query').value = '';
+  $('college').value = '';
+  $('field').value = '';
+  $('research').checked = false;
+  run();
+}
+function run() {
+  visible = pageSize;
+  render();
+}
+function render() {
+  const query = $('query').value;
+  const list = filterRows(rows, { query, college: $('college').value, field: $('field').value, research: $('research').checked });
+  $('count').textContent = '找到 ' + list.length + ' / ' + rows.length + ' 条';
+  const out = document.createDocumentFragment();
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  for (const row of list.slice(0, visible)) {
+    const picked = chosen.has(row.id);
+    const card = node('article', null, 'record' + (picked ? ' selected' : ''));
+    const info = node('div'), person = node('div', null, 'person');
+    person.append(node('h3', row.name + (row.duplicate ? ' · 第 ' + (row.id + 1) + ' 条' : '')), node('span', row.college + ' · ' + row.title));
+    const tags = node('div', null, 'tags');
+    for (const topic of row.directions) {
+      const hit = terms.some(term => fold(topic).includes(term));
+      tags.append(node('span', topic, hit ? 'hit' : ''));
+    }
+    const meta = node('p', row.source + ' · ' + row.qual, 'meta');
+    if (row.review) meta.append(node('span', ' · ' + row.cautions.join('、'), 'caution'));
+    info.append(person, tags, meta);
+    const add = button(picked ? '已加入 ✓' : '＋ 加入', () => toggle(row.id, true));
+    add.dataset.row = row.id;
+    add.setAttribute('aria-pressed', String(picked));
+    add.setAttribute('aria-label', (picked ? '移除' : '加入') + row.name + '，记录 ' + (row.id + 1));
+    card.append(info, add);
+    out.append(card);
+  }
+  if (!list.length) {
+    const empty = node('div', null, 'empty');
+    empty.append(node('strong', '没有匹配的记录'), node('p', '试试删掉一个关键词，或者放宽标注筛选。'), button('显示全部', reset));
+    out.append(empty);
+  }
+  $('results').replaceChildren(out);
+  $('more').hidden = visible >= list.length;
+  $('more').textContent = '再看 ' + Math.min(pageSize, Math.max(list.length - visible, 0)) + ' 条';
+}
+function toggle(id, fromList) {
+  if (chosen.has(id)) chosen.delete(id);
+  else if (chosen.size === LIMITS.selection) return tell('已选满 4 条，请先移除一条。');
+  else chosen.add(id);
+  tray();
+  render();
+  if (fromList) {
+    document.querySelector('[data-row="' + id + '"]')?.focus({ preventScroll: true });
+    tell('候选清单 · 已选 ' + chosen.size + ' 条');
+  } else {
+    ($('picks').querySelector('button') || $('query')).focus({ preventScroll: true });
+  }
+}
+function tray() {
+  $('amount').textContent = chosen.size + ' / ' + LIMITS.selection;
+  $('clear').disabled = !chosen.size;
+  $('compare').disabled = chosen.size < 2;
+  $('export').disabled = !chosen.size;
+  $('picks').replaceChildren();
+  if (!chosen.size) $('picks').append(node('p', '在结果中点击「＋ 加入」。换学院或关键词，已选记录仍会保留。'));
+  picks().forEach((row, i) => {
+    const item = node('div', null, 'picked'), who = node('div');
+    who.append(node('strong', (i + 1) + '. ' + row.name), node('small', row.college + (row.duplicate ? ' · 第 ' + (row.id + 1) + ' 条' : '')));
+    const remove = button('移除', () => toggle(row.id, false), 'text');
+    remove.setAttribute('aria-label', '移除候选 ' + (i + 1));
+    item.append(who, remove);
+    $('picks').append(item);
+  });
+  jump.textContent = '查看候选 · ' + chosen.size;
+  jump.hidden = !chosen.size || $('picks').getBoundingClientRect().bottom > 0;
+}
+function download() {
+  if (!chosen.size) return;
+  const blob = new Blob([markdown(picks(), sample)], { type: 'text/markdown;charset=utf-8' });
+  const link = node('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = sample ? 'Tutor-Sample.md' : 'Tutor-Shortlist.md';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function compare() {
+  const selected = picks();
+  const shared = sharedDirections(selected);
+  const cols = node('div', null, 'comparison');
+  selected.forEach((row, i) => {
+    const col = node('article'), details = node('dl');
+    for (const [title, text] of [
+      ['学院 · 职称', row.college + ' · ' + row.title + (row.duplicate ? ' · 第 ' + (row.id + 1) + ' 条' : '')], ['研究方向', row.directions.join('、') || '待补'],
+      ['来源类型', row.source], ['导师资格', row.qual], ['核对提示', row.cautions.join('、') || '仍需查阅原文'],
+      ['下一步', checkNext(row)]
+    ]) details.append(node('dt', title), node('dd', text));
+    col.append(node('h3', (i + 1) + '. ' + row.name), details);
+    cols.append(col);
+  });
+  modal('候选对比' + (sample ? ' · 虚构样例' : ''), [
+    node('p', '共同方向：' + (shared.join('、') || '未找到相同标签') + '。只比较相同标签，不推断相关性。'),
+    cols, node('p', '原表标注不代表当年在招。Markdown 使用候选代号，不含姓名栏和联系方式栏。', 'meta')
+  ], [button('导出核对表', download, 'primary')]);
+}
+const jump = button('查看候选', () => {
+  $('picks').scrollIntoView({ block: 'center' });
+  ($('compare').disabled ? $('export') : $('compare')).focus({ preventScroll: true });
+}, 'jump primary');
+jump.hidden = true;
+document.body.append(jump);
+new IntersectionObserver(() => {
+  jump.hidden = !chosen.size || $('picks').getBoundingClientRect().bottom > 0;
+}).observe($('picks'));
+$('choose').onclick = () => $('files').click();
+$('files').onchange = async () => {
+  const files = [...$('files').files];
+  $('files').value = '';
+  if (!files.length) return;
+  const epoch = ++request;
+  $('warning').hidden = true;
+  try {
+    const data = await readFiles(files);
+    if (epoch !== request) return;
+    if (chosen.size || !sample) {
+      confirmChange('将载入 ' + data.length + ' 条记录，替换当前数据与已选候选。请先导出需要保留的清单。', () => install(data, false), '确认替换');
+    } else install(data, false);
+  } catch (error) {
+    if (epoch !== request) return;
+    $('warning').textContent = error.message + ' 原列表已保留。';
+    $('warning').hidden = false;
+  }
+};
+$('sample').onclick = () => {
+  ++request;
+  confirmChange('将从本页清除导入内容和已选候选，不会修改原始文件。', () => install(dataset(EXAMPLE), true), '清除并返回');
+};
+$('help').onclick = () => modal('导入说明', [
+  node('p', '只选择有权使用的 UTF-8 JSON。可以一次多选 64 个文件，总计不超过 24 MiB 和 12,000 条记录。'),
+  node('p', '支持旧版 teachers.json 数组，以及新版学院分片 { collegeName, teachers }。不要选择 index.json。'),
+  node('pre', '[{"name":"样本 A","college":"示例学院","research":["机器学习"],"source":"homepage"}]'),
+  node('p', '数据仅在本页处理，刷新后清空。不会读取邮箱、办公室、简介作为检索或导出字段。导出仍含方向，分享前请检查。'),
+  node('p', '研招目录姓名匹配与历史名录只作线索。未见标注不等于没有资格。')
+]);
+$('close').onclick = () => $('dialog').close();
+$('dialog').addEventListener('close', () => { if (!$('dialog').open) { $('body').replaceChildren(); $('dialogActions').replaceChildren(); } });
+$('query').oninput = run;
+for (const id of ['college', 'field', 'research']) $(id).onchange = run;
+$('reset').onclick = reset;
+$('more').onclick = () => { visible += pageSize; render(); };
+$('clear').onclick = () => { chosen.clear(); tray(); render(); $('query').focus(); };
+$('compare').onclick = compare;
+$('export').onclick = download;
+document.addEventListener('keydown', event => {
+  if ($('dialog').open || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  if (event.key === '/' && !['INPUT','SELECT'].includes(event.target.tagName)) {
+    event.preventDefault();
+    $('query').focus();
+  }
+  if (event.key === 'Escape' && event.target === $('query')) { $('query').value = ''; run(); }
+});
+install(dataset(EXAMPLE), true);
+</script>
+</body>
+</html>

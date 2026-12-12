@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Teacher } from '@/lib/types';
 import TeacherDetail from './teacher-detail';
 
@@ -22,6 +22,16 @@ const achieveCount = (t: Teacher) => (t.papers?.length || 0) + (t.projects?.leng
 /** 分享链接标识：有个人主页用 slug，仅名录者退化为姓名 */
 const keyOf = (t: Teacher) => t.slug || t.name;
 
+const onSelection = (notify: () => void) => {
+  window.addEventListener('popstate', notify);
+  window.addEventListener('tutor:selection', notify);
+  return () => {
+    window.removeEventListener('popstate', notify);
+    window.removeEventListener('tutor:selection', notify);
+  };
+};
+const readSelection = () => new URLSearchParams(window.location.search).get('t');
+
 type SortKey = 'rank' | 'name' | 'output';
 type View = 'grid' | 'list';
 
@@ -39,26 +49,17 @@ export default function TeacherExplorer({
   const [showAllTags, setShowAllTags] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>('rank');
   const [view, setView] = useState<View>('grid');
-  const [selected, setSelected] = useState<Teacher | null>(null);
-  const hydrated = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
-
-  // 挂载后再读 ?t= 参数（不能在 useState 初始化里读 window，会导致 hydration 不匹配）
-  useEffect(() => {
-    if (hydrated.current) return;
-    hydrated.current = true;
-    const slug = new URLSearchParams(window.location.search).get('t');
-    const hit = slug ? teachers.find((t) => keyOf(t) === slug) : null;
-    if (hit) setSelected(hit);
-  }, [teachers]);
-
-  useEffect(() => {
-    if (!hydrated.current) return;
+  // Read the deep link as external state. Do not clear it before hydration.
+  const slug = useSyncExternalStore(onSelection, readSelection, () => null);
+  const selected = slug ? teachers.find(t => keyOf(t) === slug) : null;
+  function setSelected(teacher: Teacher | null) {
     const url = new URL(window.location.href);
-    if (selected) url.searchParams.set('t', keyOf(selected));
+    if (teacher) url.searchParams.set('t', keyOf(teacher));
     else url.searchParams.delete('t');
-    window.history.replaceState(null, '', url.toString());
-  }, [selected]);
+    window.history.replaceState(window.history.state, '', url.toString());
+    window.dispatchEvent(new Event('tutor:selection'));
+  }
 
   // 键盘：/ 聚焦搜索，Esc 清空或关闭
   useEffect(() => {
@@ -144,7 +145,7 @@ export default function TeacherExplorer({
           ref={searchRef}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜姓名、研究方向、论文关键词…（如 计算机视觉 / 赵启军 / 人脸识别）"
+          placeholder="搜索姓名、研究方向或职称"
           className="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-24 text-[14px] text-ink shadow-[var(--shadow-sm)] placeholder:text-muted/90 outline-none transition focus:border-accent/50 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.12)]"
         />
         {query ? (

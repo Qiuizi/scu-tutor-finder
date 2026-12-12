@@ -1,17 +1,17 @@
 {
   "name": "tutor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "四川大学计算机学院（软件学院）导师信息检索站",
+  "description": "川大导师速查：离线筛选、跨学院候选对比与研究方向核对",
   "type": "module",
   "scripts": {
-    "update": "node crawler/update.mjs",
-    "update:quick": "node crawler/update.mjs --quick",
-    "dev": "npm --prefix web run dev",
+    "dev": "npm --prefix web run dev -- --hostname 127.0.0.1",
     "build": "npm --prefix web run build",
-    "start": "npm --prefix web run start"
-  },
-  "dependencies": {
-    "pdfjs-dist": "^4.8.69"
+    "start": "npm --prefix web run start -- --hostname 127.0.0.1",
+    "build:static": "node scripts/build-static.mjs",
+    "build:shortlist": "node scripts/build-shortlist.mjs",
+    "release:shortlist": "node scripts/build-shortlist.mjs --release",
+    "test": "node scripts/build-shortlist.mjs --check && node --test tests/model.test.mjs",
+    "test:browser": "node tests/browser.mjs"
   }
 }

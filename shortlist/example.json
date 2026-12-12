@@ -1,0 +1,76 @@
+[
+  {
+    "collegeName": "示例 · 计算机学院",
+    "teachers": [
+      {
+        "name": "样本 A",
+        "title": "副教授",
+        "source": "homepage",
+        "research": [
+          "图神经网络",
+          "推荐系统",
+          "机器学习"
+        ],
+        "supervision": {
+          "master": true
+        }
+      },
+      {
+        "name": "样本 B",
+        "title": "教授",
+        "source": "college-site",
+        "research": [
+          "机器学习",
+          "自然语言处理",
+          "知识图谱"
+        ],
+        "supervision": {
+          "doctoral": true,
+          "master": true
+        }
+      },
+      {
+        "name": "样本 C",
+        "title": "研究员",
+        "source": "portal-roster",
+        "research": [
+          "程序分析",
+          "软件工程"
+        ]
+      }
+    ]
+  },
+  {
+    "collegeName": "示例 · 智能学院",
+    "teachers": [
+      {
+        "name": "样本 D",
+        "title": "副研究员",
+        "source": "yz-catalog",
+        "research": [
+          "机器学习",
+          "医学影像"
+        ],
+        "supervision": {
+          "doctoral": true
+        },
+        "confidence": "low"
+      },
+      {
+        "name": "样本 E",
+        "title": "讲师",
+        "source": "pdf-only",
+        "research": [
+          "边缘计算",
+          "传感网络"
+        ]
+      },
+      {
+        "name": "样本 F",
+        "title": "教授",
+        "source": "college-site",
+        "research": []
+      }
+    ]
+  }
+]

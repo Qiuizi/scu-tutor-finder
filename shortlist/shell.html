@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-STYLE_HASH'; script-src 'sha256-SCRIPT_HASH'">
+<meta name="referrer" content="no-referrer">
+<title>川大导师速查 · 候选工作台</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="currentColor"/>
+        <path d="M9 13l11-5 11 5-11 5-11-5ZM9 19l11 5 11-5M9 25l11 5 11-5" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <strong>川大导师速查</strong>
+    </div>
+    <span class="privacy">离线工作台</span>
+    <button id="help">导入说明</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>按研究方向找导师</h1>
+        <p id="summary"></p>
+      </div>
+      <div class="actions">
+        <button id="sample" hidden>清除数据，回到样例</button>
+        <button class="primary" id="choose">导入本地 JSON</button>
+        <input type="file" id="files" accept=".json,application/json" multiple hidden aria-label="选择导师文件">
+      </div>
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <div class="layout">
+      <section aria-label="检索导师">
+        <div class="filters">
+          <div class="search">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke-width="2"/><path d="m15 15 6 6" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="query" placeholder="搜索方向、姓名或职称，空格组合" maxlength="120" autocomplete="off" spellcheck="false" aria-label="搜索方向、姓名或职称">
+            <kbd>/</kbd>
+          </div>
+          <div class="row">
+            <select id="college" aria-label="学院"></select>
+            <select id="field" aria-label="原表标注或核对提示">
+              <option value="">全部标注</option>
+              <option value="硕导">原表标注硕导</option><option value="博导">原表标注博导</option>
+              <option value="review">有核对提示</option><option value="missing">方向待补</option>
+            </select>
+            <label><input type="checkbox" id="research">仅看有方向</label>
+            <button id="reset" class="text">重置筛选</button>
+          </div>
+        </div>
+        <div class="caption">
+          <strong id="count" role="status"></strong>
+          <span>按文件顺序 · 不作排名</span>
+        </div>
+        <div id="results"></div>
+        <button id="more" hidden>显示更多</button>
+      </section>
+      <aside>
+        <div class="tray">
+          <div class="title"><h2>候选清单 <span id="amount"></span></h2><button id="clear" class="text">清空</button></div>
+          <div id="picks"></div>
+          <div class="buttons">
+            <button id="compare" class="primary" disabled>并排对比</button>
+            <button id="export" disabled>导出核对表</button>
+          </div>
+          <small>最多 4 条。导出用代号，保留研究方向。</small>
+        </div>
+        <section class="note">
+          <h3>如何看这些标注？</h3>
+          <p>职称不等于导师资格。名录和同名记录只作线索，招生以当年学院原文为准。</p>
+          <p>只在当前页面处理，刷新前请导出。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>SCU Tutor Finder · v1.1.0 <span>非校方网站</span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="title"><h2 id="heading"></h2><button id="close" autofocus>关闭</button></div>
+  <div id="body"></div>
+  <div class="actions" id="dialogActions"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>请使用启用了 JavaScript 的浏览器打开。</noscript>
+<script>/*JS*/</script>
+</body>
+</html>
